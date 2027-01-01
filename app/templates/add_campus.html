@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Campus</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-circle">TSI</div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="/">▦ Dashboard</a>
+            <a class="active" href="/campuses">▤ Campuses</a>
+            <a href="#">▣ Departments</a>
+            <a href="#">♙ Students</a>
+            <a href="#">♧ Teachers</a>
+            <a href="#">▣ Examinations</a>
+            <a href="#">⚙ Settings</a>
+            <a href="#">▤ Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Add New Campus</h2>
+                <p>Register a new university campus.</p>
+            </div>
+        </header>
+
+        <div class="panel">
+
+            <h3>Campus Information</h3>
+
+            <form method="POST" action="/campuses/add"
+                  class="campus-form">
+
+                <label>Campus Name</label>
+                <input type="text" name="campus_name"
+                       placeholder="Enter campus name" required>
+
+                <label>Campus Code</label>
+                <input type="text" name="campus_code"
+                       placeholder="Example: MC002" required>
+
+                <label>Address</label>
+                <input type="text" name="address"
+                       placeholder="Enter campus address" required>
+
+                <label>City</label>
+                <input type="text" name="city"
+                       placeholder="Enter city" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone"
+                       placeholder="Enter phone number" required>
+
+                <label>Email</label>
+                <input type="email" name="email"
+                       placeholder="Enter email address" required>
+
+                <div class="form-actions">
+                    <button type="submit" class="quick-btn">
+                        Save Campus
+                    </button>
+
+                    <a href="/campuses" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

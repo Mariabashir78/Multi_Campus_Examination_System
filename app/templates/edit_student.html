@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+ <aside class="sidebar">
+ 
+        <div class="logo">
+            <div class="logo-circle">TSI</div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/campuses">Campuses</a>
+            <a href="/departments">Departments</a>
+            <a class="active" href="/students">Students</a>
+            <a href="#">Teachers</a>
+            <a href="#">Examinations</a>
+            <a href="#">Settings</a>
+            <a href="#">Reports</a>
+        </nav>
+
+    </aside>
+    <div class="main-content">
+<div class="page-header">
+    <h2>Edit Student</h2>
+    <p>Update student information</p>
+</div>
+
+<form method="POST" class="campus-form">
+
+    <label>Campus</label>
+    <select name="campus_id" id="campus_id" required>
+        {% for campus in campuses %}
+        <option value="{{ campus.campus_id }}"
+        {% if campus.campus_id == student.campus_id %}selected{% endif %}>
+            {{ campus.campus_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Department</label>
+    <select name="department_id" id="department_id" required>
+        {% for department in departments %}
+        <option value="{{ department.department_id }}"
+        data-campus="{{ department.campus_id }}"
+        {% if department.department_id == student.department_id %}selected{% endif %}>
+            {{ department.department_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Roll Number</label>
+    <input type="text" name="roll_number" value="{{ student.roll_number }}" required>
+
+    <label>Full Name</label>
+    <input type="text" name="full_name" value="{{ student.full_name }}" required>
+
+    <label>Gender</label>
+    <select name="gender">
+        <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+        <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+        <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+    </select>
+
+    <label>Date of Birth</label>
+    <input type="date" name="date_of_birth" value="{{ student.date_of_birth or '' }}">
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ student.email or '' }}">
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ student.phone or '' }}">
+
+    <label>Address</label>
+    <textarea name="address">{{ student.address or '' }}</textarea>
+
+    <label>Admission Date</label>
+    <input type="date" name="admission_date" value="{{ student.admission_date or '' }}">
+
+    <div class="form-actions">
+        <button type="submit">Update Student</button>
+        <a href="{{ url_for('main.student_management') }}" class="cancel-btn">Cancel</a>
+    </div>
+
+</form>
+
+<script>
+const campusSelect = document.getElementById("campus_id");
+const departmentSelect = document.getElementById("department_id");
+
+function filterDepartments() {
+    const selectedCampus = campusSelect.value;
+
+    Array.from(departmentSelect.options).forEach(option => {
+        const matches = option.dataset.campus === selectedCampus;
+        option.hidden = !matches;
+        option.disabled = !matches;
+    });
+
+    if (departmentSelect.selectedOptions[0]?.disabled) {
+        departmentSelect.value = "";
+    }
+}
+
+campusSelect.addEventListener("change", filterDepartments);
+filterDepartments();
+</script>
+</div>
+</body>
+</html>

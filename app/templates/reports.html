@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-circle">E</div>
+            <h2>Exam System</h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="/">▦ Dashboard</a>
+            <a href="{{ url_for('main.campus_management') }}">🏢 Campuses</a>
+            <a href="{{ url_for('main.department_management') }}">📚 Departments</a>
+            <a href="{{ url_for('main.student_management') }}">🎓 Students</a>
+            <a href="{{ url_for('main.teacher_management') }}">👨‍🏫 Teachers</a>
+            <a href="{{ url_for('main.examination_management') }}">📝 Examinations</a>
+            <a href="{{ url_for('main.settings_management') }}">⚙ Settings</a>
+            <a class="active" href="{{ url_for('main.reports_management') }}">📊 Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content reports-page">
+
+        <div class="page-header">
+            <div>
+                <h1>Reports Management</h1>
+                <p>Manage, analyze and export examination system reports.</p>
+            </div>
+        </div>
+
+        <div class="report-stats">
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon">📊</div>
+                <div>
+                    <span>Total Records</span>
+                    <h2>{{ total_records }}</h2>
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon">📁</div>
+                <div>
+                    <span>Report Category</span>
+                    <h2>{{ report_type|title }}</h2>
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon">📋</div>
+                <div>
+                    <span>Available Reports</span>
+                    <h2>05</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="panel report-main-panel">
+
+            <div class="panel-header report-panel-heading">
+                <div>
+                    <h2>Generate Reports</h2>
+                    <p>Select report category and apply filters.</p>
+                </div>
+            </div>
+
+            <form method="GET"
+                  action="{{ url_for('main.reports_management') }}"
+                  class="report-filter-form">
+
+                <div class="form-group">
+                    <label>Report Category</label>
+                    <select name="type">
+                        <option value="campuses" {% if report_type == 'campuses' %}selected{% endif %}>Campus Reports</option>
+                        <option value="departments" {% if report_type == 'departments' %}selected{% endif %}>Department Reports</option>
+                        <option value="students" {% if report_type == 'students' %}selected{% endif %}>Student Reports</option>
+                        <option value="teachers" {% if report_type == 'teachers' %}selected{% endif %}>Teacher Reports</option>
+                        <option value="examinations" {% if report_type == 'examinations' %}selected{% endif %}>Examination Reports</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Campus</label>
+                    <select name="campus_id">
+                        <option value="">All Campuses</option>
+                        {% for campus in campuses %}
+                        <option value="{{ campus[0] }}"
+                        {% if selected_campus|string == campus[0]|string %}selected{% endif %}>
+                            {{ campus[1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department_id">
+                        <option value="">All Departments</option>
+                        {% for department in departments %}
+                        <option value="{{ department[0] }}"
+                        {% if selected_department|string == department[0]|string %}selected{% endif %}>
+                            {{ department[1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Search Records</label>
+                    <input type="text"
+                           name="search"
+                           id="reportSearch"
+                           value="{{ search }}"
+                           placeholder="Search records...">
+                </div>
+
+                <div class="report-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('main.reports_management', type=report_type) }}"
+                       class="btn btn-secondary">
+                        Reset
+                    </a>
+
+                    <a href="{{ url_for('main.reports_management',
+                        type=report_type,
+                        search=search,
+                        campus_id=selected_campus,
+                        department_id=selected_department,
+                        export='csv') }}"
+                       class="btn btn-success">
+                        Export CSV
+                    </a>
+
+                    <button type="button"
+                            onclick="window.print()"
+                            class="btn btn-print">
+                        Print Report
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="panel report-main-panel">
+
+            <div class="panel-header report-panel-heading">
+                <div>
+                    <h2>{{ report_title }}</h2>
+                    <p>Examination management system records.</p>
+                </div>
+
+                <span>{{ total_records }} Records</span>
+            </div>
+
+            <div class="table-container">
+
+                <table class="data-table" id="reportsTable">
+
+                    <thead>
+                        <tr>
+                            {% for header in headers %}
+                            <th>{{ header|replace('_', ' ')|title }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            {% for header in headers %}
+                            <td>
+                                {{ record[header] if record[header] is not none else '-' }}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="{{ headers|length if headers else 1 }}">
+                                No records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("reportSearch");
+    const table = document.getElementById("reportsTable");
+
+    if (!searchInput || !table) return;
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        table.querySelectorAll("tbody tr").forEach(function(row) {
+            row.style.display =
+                row.innerText.toLowerCase().includes(searchValue) ? "" : "none";
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

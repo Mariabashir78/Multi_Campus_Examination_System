@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-circle">TSI</div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="/">▦ Dashboard</a>
+            <a class="active" href="/campuses">▤ Campuses</a>
+           <a href="{{ url_for('main.department_management') }}">
+    ▣ Departments
+</a>
+           <a href="{{ url_for('main.student_management') }}">
+    ♙ Students
+</a>
+           <a href="{{ url_for('main.teacher_management') }}">
+    ♧ Teachers
+</a>
+           <a href="{{ url_for('main.examination_management') }}">
+    ▣ Examinations
+</a>
+         <a href="{{ url_for('main.settings_management') }}">
+    ⚙ Settings
+</a><a href="{{ url_for('main.reports_management') }}">
+    📊 Reports
+</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h2>Campus Management</h2>
+                <p>Manage all university campuses from one place.</p>
+            </div>
+
+            <a href="{{ url_for('main.add_campus') }}"
+   class="quick-btn"
+   style="text-decoration:none;">
+    + Add New Campus
+</a>
+
+        </header>
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>Registered Campuses</h3>
+
+                <span class="filter">
+                    Total: {{ campuses|length }}
+                </span>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Campus Name</th>
+                        <th>Campus Code</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for campus in campuses %}
+
+                    <tr>
+                        <td>{{ campus.campus_id }}</td>
+                        <td>{{ campus.campus_name }}</td>
+                        <td>{{ campus.campus_code }}</td>
+                        <td>{{ campus.address }}</td>
+                        <td>{{ campus.city }}</td>
+                        <td>{{ campus.phone }}</td>
+                        <td>{{ campus.email }}</td>
+
+                        <td>
+    <a href="{{ url_for('main.edit_campus',
+    campus_id=campus.campus_id) }}"
+    class="edit-btn">Edit</a>
+
+    <form method="POST"
+    action="{{ url_for('main.delete_campus',
+    campus_id=campus.campus_id) }}"
+    style="display:inline;"
+    onsubmit="return confirm('Are you sure you want to delete this campus?');">
+
+        <button type="submit" class="delete-btn">
+            Delete
+        </button>
+
+    </form>
+</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">
+                            No campuses registered.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

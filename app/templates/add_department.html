@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Department</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-circle">TSI</div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/campuses">Campuses</a>
+            <a class="active" href="/departments">Departments</a>
+            <a href="#">Students</a>
+            <a href="#">Teachers</a>
+            <a href="#">Examinations</a>
+            <a href="#">Settings</a>
+            <a href="#">Reports</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Add New Department</h2>
+                <p>Register a department under a campus.</p>
+            </div>
+        </header>
+
+        <div class="panel">
+
+            <h3>Department Information</h3>
+
+            <form method="POST"
+                  action="{{ url_for('main.add_department') }}"
+                  class="campus-form">
+
+                <label>Select Campus</label>
+
+                <select name="campus_id" required>
+                    <option value="">Choose Campus</option>
+
+                    {% for campus in campuses %}
+                    <option value="{{ campus.campus_id }}">
+                        {{ campus.campus_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Department Name</label>
+
+                <input type="text"
+                       name="department_name"
+                       placeholder="Example: Computer Science"
+                       required>
+
+                <label>Department Code</label>
+
+                <input type="text"
+                       name="department_code"
+                       placeholder="Example: CS"
+                       required>
+
+                <label>Description</label>
+
+                <input type="text"
+                       name="description"
+                       placeholder="Enter department description">
+
+                <div class="form-actions">
+
+                    <button type="submit" class="quick-btn">
+                        Save Department
+                    </button>
+
+                    <a href="/departments" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

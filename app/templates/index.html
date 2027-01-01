@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Examination Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-circle">TSI</div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a class="active" href="/">▦ Dashboard</a>
+
+            <a href="/campuses">▤ Campuses</a>
+            <a href="/departments">▣ Departments</a>
+            <a href="/students">♙ Students</a>
+            <a href="/teachers">♧ Teachers</a>
+            <a href="/examinations">▣ Examinations</a>
+            <a href="/settings">⚙ Settings</a>
+            <a href="/reports">📊 Reports</a>
+            <a href="#">♢ Notifications</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <h2>Welcome, Administrator 👋</h2>
+                <p>Here is your examination management system overview.</p>
+            </div>
+
+            <a href="/examinations/add" class="quick-btn">
+                ＋ Quick Create
+            </a>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▣</div>
+                <div>
+                    <h2>{{ total_campuses }}</h2>
+                    <p>Total Campuses</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <div>
+                    <h2>{{ total_examinations }}</h2>
+                    <p>Total Examinations</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">▣</div>
+                <div>
+                    <h2>{{ active_exams }}</h2>
+                    <p>Ongoing / Active Exams</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink">▧</div>
+                <div>
+                    <h2>{{ completed_exams }}</h2>
+                    <p>Completed Exams</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▤</div>
+                <div>
+                    <h2>{{ cancelled_exams }}</h2>
+                    <p>Cancelled Exams</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon yellow">▣</div>
+                <div>
+                    <h2>{{ total_students }}</h2>
+                    <p>Total Students</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHARTS ROW -->
+        <section class="charts-grid">
+
+            <!-- SYSTEM OVERVIEW -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Academic System Overview</h3>
+                </div>
+
+                <div class="result-summary">
+                    <div>
+                        <h1>{{ total_students }}</h1>
+                        <p>Registered Students</p>
+                    </div>
+
+                    <div>
+                        <h2>{{ total_teachers }}</h2>
+                        <p>Total Teachers</p>
+                    </div>
+                </div>
+
+                <div class="result-summary">
+                    <div>
+                        <h2>{{ total_departments }}</h2>
+                        <p>Total Departments</p>
+                    </div>
+
+                    <div>
+                        <h2>{{ total_campuses }}</h2>
+                        <p>Total Campuses</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CAMPUS EXAMINATION STATISTICS -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Campus Examination Overview</h3>
+                </div>
+
+                <div class="bar-chart">
+
+                    {% for campus in campus_statistics %}
+
+                    <div class="bar-item">
+
+                        <span>{{ campus.total_exams }}</span>
+
+                        <div class="bar cyan"
+                             style="height: {{ (campus.total_exams / max_campus_exams * 100) if max_campus_exams > 0 else 0 }}%; min-height: 4px;">
+                        </div>
+
+                        <small>{{ campus.campus_name }}</small>
+
+                    </div>
+
+                    {% else %}
+
+                    <p>No campus records available.</p>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="chart-caption">
+                    Number of Examinations by Campus
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM SECTION -->
+        <section class="bottom-grid">
+
+            <!-- RECENT EXAMINATIONS -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Recent Examination Records</h3>
+
+                    <a href="/examinations">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Campus</th>
+                                <th>Examination</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for exam in recent_examinations %}
+
+                            <tr>
+                                <td>{{ exam.campus_name or '-' }}</td>
+                                <td>{{ exam.exam_name }}</td>
+                                <td>
+                                    <span class="status">
+                                        {{ exam.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="3">
+                                    No examination records found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- SYSTEM SUMMARY -->
+            <div class="panel course-panel">
+
+                <div class="panel-heading">
+                    <h3>System Summary</h3>
+                </div>
+
+                <div class="course-number">
+
+                    <h1>{{ total_examinations }}</h1>
+
+                    <h2>
+                        {{ total_departments }}
+                        <small>Departments</small>
+                    </h2>
+
+                </div>
+
+                <p>Total examinations registered in the system.</p>
+
+                <div class="progress">
+                    <div style="width: 100%;"></div>
+                </div>
+
+                <p class="course-footer">
+                    {{ total_students }} Students
+                    &nbsp; | &nbsp;
+                    {{ total_teachers }} Teachers
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Multi-Campus Examination Management System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

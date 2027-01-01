@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Examination</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo"><div class="logo-circle">TSI</div></div>
+        <p class="menu-label">MENU</p>
+        <nav>
+            <a href="/">▦ Dashboard</a>
+            <a href="/campuses">▤ Campuses</a>
+            <a href="{{ url_for('main.department_management') }}">▣ Departments</a>
+            <a href="{{ url_for('main.student_management') }}">♙ Students</a>
+            <a href="{{ url_for('main.teacher_management') }}">♧ Teachers</a>
+            <a class="active" href="{{ url_for('main.examination_management') }}">▣ Examinations</a>
+            <a href="#">⚙ Settings</a>
+            <a href="#">▤ Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Edit Examination</h2>
+                <p>Update examination information.</p>
+            </div>
+        </header>
+
+        <div class="panel campus-form">
+
+            <form method="POST">
+
+                <label>Campus</label>
+                <select name="campus_id" required>
+                    {% for campus in campuses %}
+                    <option value="{{ campus.campus_id }}"
+                        {% if campus.campus_id == examination.campus_id %}selected{% endif %}>
+                        {{ campus.campus_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Department</label>
+                <select name="department_id" required>
+                    {% for department in departments %}
+                    <option value="{{ department.department_id }}"
+                        {% if department.department_id == examination.department_id %}selected{% endif %}>
+                        {{ department.department_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Examination Name</label>
+                <input type="text" name="exam_name"
+                       value="{{ examination.exam_name }}" required>
+
+                <label>Examination Code</label>
+                <input type="text" name="exam_code"
+                       value="{{ examination.exam_code }}" required>
+
+                <label>Examination Type</label>
+                <select name="exam_type" required>
+                    {% for kind in ['Midterm', 'Final', 'Quiz', 'Assignment'] %}
+                    <option value="{{ kind }}"
+                        {% if examination.exam_type == kind %}selected{% endif %}>
+                        {{ kind }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Academic Year</label>
+                <input type="text" name="academic_year"
+                       value="{{ examination.academic_year or '' }}">
+
+                <label>Semester</label>
+                <select name="semester">
+                    {% for term in ['1st Semester', '2nd Semester', 'Summer Semester'] %}
+                    <option value="{{ term }}"
+                        {% if examination.semester == term %}selected{% endif %}>
+                        {{ term }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Start Date</label>
+                <input type="date" name="start_date"
+                       value="{{ examination.start_date }}" required>
+
+                <label>End Date</label>
+                <input type="date" name="end_date"
+                       value="{{ examination.end_date }}" required>
+
+                <label>Total Marks</label>
+                <input type="number" name="total_marks"
+                       value="{{ examination.total_marks }}" min="1" step="0.01" required>
+
+                <label>Passing Marks</label>
+                <input type="number" name="passing_marks"
+                       value="{{ examination.passing_marks }}" min="0" step="0.01" required>
+
+                <br><br>
+
+                <button type="submit" class="quick-btn">
+                    Update Examination
+                </button>
+
+                <a href="{{ url_for('main.examination_management') }}"
+                   class="edit-btn"
+                   style="text-decoration:none;">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
